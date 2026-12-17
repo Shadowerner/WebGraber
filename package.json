@@ -1,0 +1,26 @@
+{
+  "name": "webgrab-network",
+  "productName": "WebGrab",
+  "version": "3.0.0",
+  "description": "Inspecteur réseau (CDP) : capturez les ressources réellement chargées par votre navigateur et téléchargez-les",
+  "type": "module",
+  "main": "src/electron/main.cjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 tests/",
+    "electron": "electron .",
+    "dist": "electron-builder --win portable nsis --x64"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "fr.webgrab.network",
+    "productName": "WebGrab",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "package.json"],
+    "asar": true,
+    "win": { "icon": "build/icon.png", "target": [{ "target": "portable", "arch": ["x64"] }, { "target": "nsis", "arch": ["x64"] }] },
+    "portable": { "artifactName": "WebGrab.exe" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "WebGrab-Setup.exe", "createDesktopShortcut": true }
+  }
+}

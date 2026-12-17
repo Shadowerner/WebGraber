@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="webgrab-token" content="__WEBGRAB_TOKEN__">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WebGrab — Inspecteur réseau</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>WebGrab</div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span>
+      <select id="browser" title="Navigateur à lancer"></select>
+      <button id="launch" class="btn primary">Lancer le navigateur</button>
+      <details class="adv"><summary>Autre</summary><div class="advbox">
+        <input id="exePath" type="text" placeholder="Chemin personnalisé du navigateur (.exe)">
+        <div class="row"><input id="portIn" type="number" min="1" max="65535" placeholder="Port de débogage"><button id="connect" class="btn">Se connecter</button></div>
+        <p class="muted">Le port n'est jamais exposé hors de cet ordinateur. WebGrab utilise un profil de navigateur dédié.</p></div></details>
+      <span id="conn" class="pill off">Non connecté</span></div>
+    <div class="step"><span class="n">2</span>
+      <select id="tab" title="Onglet à surveiller"></select><button id="tabsRefresh" class="btn icon" title="Actualiser la liste des onglets">↻</button></div>
+    <div class="step"><span class="n">3</span>
+      <button id="capture" class="btn primary" disabled>Activer la capture</button><button id="reload" class="btn" disabled title="Recharger l'onglet pour capturer aussi ce qui s'est déjà chargé">Recharger l'onglet</button>
+      <span id="rec" class="rec" hidden><i></i>Capture en cours</span></div>
+  </div>
+</header>
+<div id="tools">
+  <input id="search" type="text" placeholder="Filtrer par nom ou URL…">
+  <select id="domain" title="Domaine"><option value="">Tous les domaines</option></select>
+  <div id="chips"></div>
+  <span class="grow"></span>
+  <span id="counter" class="counter">0 ressource</span><span id="fresh" class="fresh" hidden></span>
+  <button id="selAll" class="btn">Tout sélectionner</button>
+  <button id="del" class="btn" disabled>Supprimer</button>
+  <button id="clear" class="btn">Vider</button>
+</div>
+<main id="tablewrap"><table id="net"><thead></thead><tbody></tbody></table><div id="empty" class="empty"></div></main>
+<div id="msg" class="msg" hidden></div>
+<footer id="dl">
+  <label>Dossier de destination <input id="dest" type="text" spellcheck="false"></label>
+  <button id="browse" class="btn" hidden>Parcourir…</button>
+  <label class="chk"><input id="byDomain" type="checkbox"> Un dossier par domaine</label>
+  <label class="chk"><input id="autoBodies" type="checkbox"> Conserver les corps automatiquement</label>
+  <label class="chk">jusqu'à <input id="maxMb" type="number" min="1" max="2000"> Mo</label>
+  <span class="grow"></span>
+  <span id="dlinfo" class="muted"></span>
+  <button id="open" class="btn">Ouvrir le dossier</button>
+  <button id="download" class="btn primary" disabled>Télécharger la sélection</button>
+</footer>
+<dialog id="detail"><div id="detailBody"></div><button class="btn" id="detailClose">Fermer</button></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
